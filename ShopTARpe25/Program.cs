@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using ShopTARpe25.ApplicationServices.Services;
+using ShopTARpe25.Core.ServiceInterface;
+using ShopTARpe25.Data;
+
 namespace ShopTARpe25
 {
     public class Program
@@ -8,6 +13,10 @@ namespace ShopTARpe25
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<ISchoolEventServices, SchoolEventServices>();
+            builder.Services.AddScoped<IRegistrationServices, RegistrationServices>();
+            builder.Services.AddDbContext<ShopTARpe25Context>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 

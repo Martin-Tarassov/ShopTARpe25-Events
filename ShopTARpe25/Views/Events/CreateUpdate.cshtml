@@ -1,0 +1,59 @@
+﻿@model ShopTARpe25.Models.Events.EventCreateUpdateViewModel
+
+@if (Model.Id.HasValue)
+{
+    <h1>Event Update</h1>
+}
+else
+{
+    <h1>Event Create</h1>
+}
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="CreatedAt" type="hidden" />
+    <input asp-for="ModifiedAt" type="hidden" />
+
+    <div>
+        <label asp-for="Title" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10">
+            <input asp-for="Title" class="form-control" />
+        </div>
+    </div>
+
+    <div>
+        <label asp-for="Location" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10">
+            <input asp-for="Location" class="form-control" />
+        </div>
+    </div>
+
+    <div>
+        <label asp-for="StartsAt" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10">
+            <input asp-for="StartsAt" class="form-control" />
+        </div>
+    </div>
+
+    <div>
+        <label asp-for="MaxParticipants" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10">
+            <input asp-for="MaxParticipants" class="form-control" />
+        </div>
+    </div>
+
+    @if (Model.Id.HasValue)
+    {
+        <input asp-action="Update" asp-controller="Events" asp-route-id="@Model.Id"
+               type="submit" class="btn btn-primary" value="Update" />
+    }
+    else
+    {
+        <input asp-action="Create" asp-controller="Events" type="submit" class="btn btn-primary" value="Create" />
+    }
+
+    <a asp-action="Index" asp-controller="Events" class="btn btn-secondary">Back to List</a>
+
+</form>

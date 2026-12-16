@@ -1,0 +1,90 @@
+﻿@model ShopTARpe25.Models.Events.EventDetailsViewModel
+
+<h1>Details</h1>
+
+<div>
+    <h4>Event</h4>
+    <hr />
+
+    <div class="text-primary">@TempData["Message"]</div>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Title" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Title)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Location" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Location)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="StartsAt" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.StartsAt)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="MaxParticipants" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.MaxParticipants)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="CreatedAt" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.CreatedAt)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="ModifiedAt" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.ModifiedAt)
+        </div>
+    </dl>
+
+    <hr />
+    <h4>Register</h4>
+
+    <form asp-action="Register" asp-controller="Events" method="post">
+        <input type="hidden" name="SchoolEventId" value="@Model.Id" />
+
+        <div class="form-group row">
+            <label class="col-sm-2 col-form-label">Name</label>
+            <div class="col-sm-5">
+                <input name="StudentName" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-2 col-form-label">Email</label>
+            <div class="col-sm-5">
+                <input name="Email" class="form-control" />
+            </div>
+        </div>
+
+        <input type="submit" class="btn btn-primary" value="Register" />
+    </form>
+
+    <hr />
+    <h4>Participants</h4>
+
+    @foreach (var item in Model.Registrations)
+    {
+        <form asp-action="Cancel" asp-controller="Events" method="post">
+            <input type="hidden" name="Id" value="@item.Id" />
+            <partial name="_Registrations" model="item" />
+            <input type="submit" class="btn btn-danger" value="Cancel" />
+        </form>
+    }
+
+    <a asp-action="Index" asp-controller="Events" class="btn btn-success">Back</a>
+
+</div>

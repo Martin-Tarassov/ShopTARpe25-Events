@@ -1,0 +1,44 @@
+﻿@model IEnumerable<ShopTARpe25.Models.Events.EventIndexViewModel>
+
+@{
+    int rowNumber = 1;
+}
+
+<div>
+    <a asp-action="Create" asp-controller="Events" class="btn btn-primary">Create</a>
+</div>
+
+<div class="h1">
+    Events
+</div>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th scope="col">Nr</th>
+            <th scope="col">Title</th>
+            <th scope="col">Location</th>
+            <th scope="col">Starts At</th>
+            <th scope="col">Max Participants</th>
+            <th scope="col"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@rowNumber</td>
+                <td>@item.Title</td>
+                <td>@item.Location</td>
+                <td>@item.StartsAt.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@item.MaxParticipants</td>
+                <td>
+                    <a asp-action="Details" asp-controller="Events" asp-route-id="@item.Id" class="btn btn-info">Details</a>
+                    <a asp-action="Update" asp-controller="Events" asp-route-id="@item.Id" class="btn btn-success">Update</a>
+                    <a asp-action="Delete" asp-controller="Events" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+            rowNumber++;
+        }
+    </tbody>
+</table>

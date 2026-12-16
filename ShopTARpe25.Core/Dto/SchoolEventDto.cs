@@ -7,5 +7,8 @@
         public string? Location { get; set; }
         public DateTime StartsAt { get; set; }
         public int MaxParticipants { get; set; }
+
+        public DateTime? CreatedAt { get; set; }
+        public DateTime? ModifiedAt { get; set; }
     }
 }
