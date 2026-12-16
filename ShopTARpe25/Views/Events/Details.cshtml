@@ -78,13 +78,29 @@
 
     @foreach (var item in Model.Registrations)
     {
-        <form asp-action="Cancel" asp-controller="Events" method="post">
+        <form asp-action="Cancel" asp-controller="Events" method="post" class="row align-items-center mb-2">
             <input type="hidden" name="Id" value="@item.Id" />
-            <partial name="_Registrations" model="item" />
-            <input type="submit" class="btn btn-danger" value="Cancel" />
+
+            <div class="col-sm-3">@item.StudentName</div>
+            <div class="col-sm-4">@item.Email</div>
+            <div class="col-sm-3">
+                @if (item.IsWaiting)
+                {
+                    <span class="badge bg-warning text-dark">Waiting list</span>
+                }
+                else
+                {
+                    <span class="badge bg-success">Registered</span>
+                }
+            </div>
+            <div class="col-sm-2 text-end">
+                <input type="submit" class="btn btn-danger btn-sm" value="Cancel" />
+            </div>
         </form>
     }
 
-    <a asp-action="Index" asp-controller="Events" class="btn btn-success">Back</a>
+    <a asp-action="Index" asp-controller="Events" class="btn btn-success mt-3">Back</a>
+
+</div>
 
 </div>

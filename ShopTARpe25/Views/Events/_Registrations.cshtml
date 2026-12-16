@@ -1,0 +1,15 @@
+﻿@model ShopTARpe25.Models.Events.RegistrationViewModel
+
+<div class="form-group row">
+    <div class="col-sm-3">@Model.StudentName</div>
+    <div class="col-sm-4">@Model.Email</div>
+    <div class="col-sm-2">
+        @if (Model.IsWaiting)
+        {
+            <span class="badge bg-warning text-dark">Waiting list</span>
+        }
+        else
+        {
+            <span class="badge bg-success">Registered</span>
+        }
+    </div>
