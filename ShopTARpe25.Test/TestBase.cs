@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query.Internal;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -40,6 +41,10 @@ namespace ShopTARpe25.Test
         public void Dispose()
         {
 
+        }
+        protected T Svc<T>()
+        {
+            return ServiceProvider.GetService<T>();
         }
         private void RegisterMacros(IServiceCollection services)
         {
